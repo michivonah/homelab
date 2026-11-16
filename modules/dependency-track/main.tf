@@ -14,7 +14,7 @@ provider "kubernetes" {
 # NAMESPACE
 resource "kubernetes_namespace_v1" "dependency-track" {
   metadata {
-    name = "dependency-track"
+    name = var.dt-kubernetes-namespace
   }
 }
 
@@ -27,8 +27,8 @@ resource "kubernetes_secret_v1" "db-credentials" {
 
   type = "Opaque"
   data = {
-    POSTGRES_DB = "dtrack"
-    POSTGRES_USER = "dtrack"
+    POSTGRES_DB = var.dt-db-name
+    POSTGRES_USER = var.dt-db-username
     POSTGRES_PASSWORD = var.db-password
   }
 }
@@ -43,7 +43,7 @@ resource "kubernetes_persistent_volume_claim_v1" "db-pvc" {
     access_modes = ["ReadWriteOnce"]
     resources {
       requests = {
-        "storage" = "300Mi"
+        "storage" = var.dt-db-volume-size
       }
     }
   }
@@ -60,7 +60,7 @@ resource "kubernetes_stateful_set_v1" "db" {
   spec {
     service_name = kubernetes_service_v1.db-psql.metadata.0.name
 
-    replicas = 1
+    replicas = var.dt-db-replicas
     selector {
       match_labels = {
         app = "db"
@@ -76,12 +76,12 @@ resource "kubernetes_stateful_set_v1" "db" {
 
       spec {
         container {
-          image = "docker.io/postgres:18-alpine"
+          image = "docker.io/postgres:${var.dt-postgres-version}-alpine"
           name = "db"
 
           env {
             name = "PGDATA"
-            value = "/var/lib/postgresql/18/docker/data"
+            value = "/var/lib/postgresql/${var.dt-postgres-version}/docker/data"
           }
 
           env_from {
@@ -92,7 +92,7 @@ resource "kubernetes_stateful_set_v1" "db" {
 
           volume_mount {
             name = "db-data"
-            mount_path = "/var/lib/postgresql/18/docker"
+            mount_path = "/var/lib/postgresql/${var.dt-postgres-version}/docker"
           }
 
           readiness_probe {
@@ -155,7 +155,7 @@ resource "kubernetes_persistent_volume_claim_v1" "api-server-pvc" {
     access_modes = ["ReadWriteOnce"]
     resources {
       requests = {
-        "storage" = "100Mi"
+        "storage" = var.dt-api-volume-size
       }
     }
   }
@@ -170,7 +170,7 @@ resource "kubernetes_deployment_v1" "api-server" {
     }
   }
   spec {
-    replicas = 1
+    replicas = var.dt-api-replicas
     selector {
       match_labels = {
         app = "api"
@@ -186,7 +186,7 @@ resource "kubernetes_deployment_v1" "api-server" {
 
       spec {
         container {
-          image = "ghcr.io/dependencytrack/apiserver:5.2.1"
+          image = "ghcr.io/dependencytrack/apiserver:${var.dt-version}"
           name = "api-server"
 
           env {
@@ -257,7 +257,7 @@ resource "kubernetes_deployment_v1" "frontend" {
     }
   }
   spec {
-    replicas = 2
+    replicas = var.dt-frontend-replicas
     selector {
       match_labels = {
         app = "frontend"
@@ -273,7 +273,7 @@ resource "kubernetes_deployment_v1" "frontend" {
 
       spec {
         container {
-          image = "ghcr.io/dependencytrack/frontend:5.2.1"
+          image = "ghcr.io/dependencytrack/frontend:${var.dt-version}"
           name = "frontend"
 
           env {
