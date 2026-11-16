@@ -52,6 +52,6 @@ resource "proxmox_cloned_vm" "vm" {
   clone = {
     source_vm_id = var.source_vm_id
     full: var.full_clone
-    target_datastore = vm.target_datastore
+    target_datastore = var.target_datastore
   }
 }
