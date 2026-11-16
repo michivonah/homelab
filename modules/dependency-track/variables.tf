@@ -11,10 +11,9 @@ variable "dt-version" {
   default = "5.2.1"
 }
 
-variable "app-hostname" {
+variable "dt-app-hostname" {
   description = "Hostname (domain) to access the application eg. example.com"
   type = string
-  #default = "example.com"
 }
 
 variable "dt-api-volume-size" {
@@ -60,7 +59,7 @@ variable "dt-db-username" {
   default = "dtrack"
 }
 
-variable "db-password" {
+variable "dt-db-password" {
   description = "Password for PostgreSQL DB (generate with `openssl rand --hex 32`)"
   type = string
   sensitive = true

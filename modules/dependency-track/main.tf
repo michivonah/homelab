@@ -29,7 +29,7 @@ resource "kubernetes_secret_v1" "db-credentials" {
   data = {
     POSTGRES_DB = var.dt-db-name
     POSTGRES_USER = var.dt-db-username
-    POSTGRES_PASSWORD = var.db-password
+    POSTGRES_PASSWORD = var.dt-db-password
   }
 }
 
@@ -278,7 +278,7 @@ resource "kubernetes_deployment_v1" "frontend" {
 
           env {
             name = "API_BASE_URL"
-            value = "https://${var.app-hostname}"
+            value = "https://${var.dt-app-hostname}"
           }
         }
       }
@@ -320,7 +320,7 @@ resource "kubernetes_manifest" "app-ingress" {
       "entryPoints" = ["web", "websecure"]
       "routes" = [
         {
-          "match" = "Host(`${var.app-hostname}`)"
+          "match" = "Host(`${var.dt-app-hostname}`)"
           "kind" = "Rule"
           "services" = [
             {
@@ -330,7 +330,7 @@ resource "kubernetes_manifest" "app-ingress" {
           ]
         },
         {
-          "match" = "Host(`${var.app-hostname}`) && PathPrefix(`/api`)"
+          "match" = "Host(`${var.dt-app-hostname}`) && PathPrefix(`/api`)"
           "kind" = "Rule"
           "services" = [
             {
