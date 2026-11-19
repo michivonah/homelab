@@ -1,26 +1,3 @@
-# OCI API Key Authentication
-# Docs: https://docs.oracle.com/en-us/iaas/Content/dev/terraform/configuring.htm#api-key-auth
-variable "oci_tenancy_ocid" {
-  type = string
-}
-
-variable "oci_user_ocid" {
-  type = string
-}
-
-variable "oci_private_key_path" {
-  type = string
-}
-
-variable "oci_fingerprint" {
-  type = string
-}
-
-variable "oci_region" {
-  type = string
-  default = "eu-zurich-1"
-}
-
 # Compute instance specific options
 variable "oci_compartment_id" {
   type = string
