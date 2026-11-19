@@ -1,16 +1,3 @@
-terraform {
-  required_providers {
-    kubernetes = {
-      source = "hashicorp/kubernetes"
-      version = "3.4.0"
-    }
-  }
-}
-
-provider "kubernetes" {
-  config_path = "~/.kube/config"
-}
-
 # NAMESPACE
 resource "kubernetes_namespace_v1" "dependency-track" {
   metadata {
