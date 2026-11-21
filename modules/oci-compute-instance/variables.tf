@@ -12,9 +12,15 @@ variable "oci_instance_shape" {
   default = "VM.Standard.E2.1.Micro"
 }
 
-variable "oci_instance_image_ocid" {
-  # # Image ids: https://docs.oracle.com/en-us/iaas/images/oracle-linux-10x/
-  type = string
+variable "image" {
+  type = object({
+    os = string
+    version = string
+  })
+  default = {
+    os = "Oracle Linux"
+    version = "10"
+  }
 }
 
 variable "oci_assign_public_ip" {
