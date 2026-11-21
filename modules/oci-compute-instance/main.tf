@@ -1,7 +1,3 @@
-data "oci_core_subnets" "subnets" {
-  compartment_id = var.compartment_id
-}
-
 data "oci_identity_availability_domains" "ads" {
   compartment_id = var.compartment_id
 }
@@ -29,7 +25,7 @@ resource "oci_core_instance" "compute-instance" {
   }
 
   create_vnic_details {
-    subnet_id = data.oci_core_subnets.subnets.subnets[0].id
+    subnet_id = var.subnet_id
     assign_public_ip = var.assign_public_ip
   }
 

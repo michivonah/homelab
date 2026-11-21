@@ -3,6 +3,11 @@ variable "compartment_id" {
   type = string
 }
 
+variable "subnet_id" {
+  description = "The ocid of the subnet to deploy the server into."
+  type = string
+}
+
 variable "instance_name" {
   type = string
 }
