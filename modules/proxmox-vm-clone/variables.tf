@@ -22,3 +22,8 @@ variable "full_clone" {
   type = bool
   default = true
 }
+
+variable "keyboard_layout" {
+  type = string
+  default = "de-ch"
+}

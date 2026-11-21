@@ -11,4 +11,6 @@ resource "proxmox_virtual_environment_vm" "vm" {
     full = var.full_clone
     datastore_id = var.target_datastore
   }
+
+  keyboard_layout = var.keyboard_layout
 }
