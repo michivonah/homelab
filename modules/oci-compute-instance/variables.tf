@@ -36,3 +36,9 @@ variable "assign_public_ip" {
 variable "ssh_authorized_keys" {
   type = string
 }
+
+variable "user_data" {
+  description = "user_data (cloud-init) for server bootstrap" # cloud-init: https://docs.cloud-init.io/en/latest/reference/modules.html
+  type = string
+  default = null
+}
