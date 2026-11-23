@@ -33,4 +33,10 @@ resource "oci_core_instance" "compute-instance" {
     ssh_authorized_keys = var.ssh_authorized_keys
     user_data = base64encode(var.user_data)
   }
+
+  lifecycle {
+    ignore_changes = [ 
+      source_details[0].source_id
+     ]
+  }
 }
