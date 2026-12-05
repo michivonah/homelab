@@ -7,7 +7,7 @@ variable "service_name" {
 variable "service_attributes" {
   description = "The attributes/roles of the service himself"
   type = set(string)
-  default = []
+  default = null
 }
 
 # The clients/identities which access the service

@@ -20,7 +20,7 @@ resource "ziti_intercept_v1_config" "intercept" {
 resource "ziti_service_policy" "bind" {
   name = "${var.service_name}-bind-policy"
   serviceroles = [ "@${ziti_service.service.id}" ]
-  identityroles = var.host_roles
+  identityroles = sort(var.host_roles)
   type = "Bind"
   semantic = "AnyOf"
 }
@@ -28,7 +28,7 @@ resource "ziti_service_policy" "bind" {
 resource "ziti_service_policy" "dial" {
   name = "${var.service_name}-dial-policy"
   serviceroles = [ "@${ziti_service.service.id}" ]
-  identityroles = var.intercept_roles
+  identityroles = sort(var.intercept_roles)
   type = "Dial"
   semantic = "AnyOf"
 }
