@@ -60,3 +60,11 @@ variable "delete_rebuild_protection" {
   type = bool
   default = true
 }
+
+variable "volumes" {
+  type = map(object({
+    size = number
+    format = optional(string, "ext4")
+  }))
+  default = {}
+}

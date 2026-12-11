@@ -32,3 +32,23 @@ resource "hcloud_server" "this" {
     ignore_changes = [ ssh_keys ]
   }
 }
+
+# volumes
+resource "hcloud_volume" "this" {
+  for_each = var.volumes
+  name = each.key #"${var.name}-${each.key}"
+  size = each.value.size
+  format = each.value.format
+  delete_protection = var.delete_rebuild_protection
+}
+
+resource "hcloud_volume_attachment" "this" {
+  for_each = var.volumes
+  volume_id = hcloud_volume.this[each.key].id
+  server_id = hcloud_server.this.id
+  automount = true
+
+  lifecycle {
+    ignore_changes = [ automount ]
+  }
+}
