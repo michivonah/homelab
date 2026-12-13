@@ -2,7 +2,8 @@ resource "ziti_host_v1_config" "host" {
   name = "${var.service_name}-host-config"
   address = var.host_address
   port = var.host_port
-  protocol = var.host_protocol
+  forward_protocol = true
+  allowed_protocols = var.host_protocols
 }
 
 resource "ziti_intercept_v1_config" "intercept" {

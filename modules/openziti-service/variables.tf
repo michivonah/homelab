@@ -50,10 +50,10 @@ variable "host_port" {
   type = number
 }
 
-variable "host_protocol" {
-  description = "The protocol used to host the service"
-  type = string
-  default = "tcp"
+variable "host_protocols" {
+  description = "The protocols used to host the service"
+  type = list(string)
+  default = ["tcp"]
 }
 
 variable "host_roles" {
