@@ -10,6 +10,12 @@ variable "service_attributes" {
   default = null
 }
 
+variable "simple_service" {
+  description = "Whether the service is tagged with service-type=simple. This only controls how the service is displayed/managed in ZAC."
+  type = bool
+  default = false
+}
+
 # The clients/identities which access the service
 variable "intercept_addresses" {
   description = "Names used to access the service"

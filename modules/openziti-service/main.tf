@@ -41,4 +41,5 @@ resource "ziti_service" "service" {
     ziti_intercept_v1_config.intercept.id
   ]
   role_attributes = var.service_attributes
+  tags = var.simple_service ? { "service-type" = "simple" } : null
 }
