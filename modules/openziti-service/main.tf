@@ -43,4 +43,5 @@ resource "ziti_service" "service" {
   ]
   role_attributes = var.service_attributes
   tags = var.simple_service ? { "service-type" = "simple" } : null
+  terminator_strategy = var.terminator_strategy
 }

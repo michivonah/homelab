@@ -16,6 +16,11 @@ variable "simple_service" {
   default = false
 }
 
+variable "terminator_strategy" {
+  type = string
+  default = null
+}
+
 # The clients/identities which access the service
 variable "intercept_addresses" {
   description = "Names used to access the service"
