@@ -48,6 +48,7 @@ variable "host_address" {
   description = "The address where the service binds to/is hosted on"
   type = string
   default = "127.0.0.1"
+  nullable = false # ensures the default is used when `null` is passed
 }
 
 variable "host_port" {
